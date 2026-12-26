@@ -1,0 +1,22 @@
+# Archivos generados por laminadores (slicers)
+*.gcode
+*.gco
+*.bgcode
+*.3mf.bak
+
+# Temporales CAD
+*.bak
+*.tmp
+*.lck
+
+# Python (pruebas)
+__pycache__/
+*.py[cod]
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
