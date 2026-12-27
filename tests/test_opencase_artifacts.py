@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 MODELOS_DIR = ROOT_DIR / "modelos"
+IMAGES_DIR = ROOT_DIR / "images"
 
 EXPECTED_STLS = [
     "base.stl",
@@ -16,9 +17,14 @@ EXPECTED_STLS = [
     "test angulos.stl",
 ]
 
+EXPECTED_IMAGES = [
+    "opencase_frontal.jpg",
+    "opencase_lateral.jpg",
+]
+
 
 class TestOpenCaseArtifacts(unittest.TestCase):
-    """Pruebas de integridad geométrica de los archivos STL y documentación de OpenCase."""
+    """Pruebas de integridad geométrica de los archivos STL, imágenes y documentación de OpenCase."""
 
     def test_required_documentation_files_exist(self):
         for name in ("README.md", "CHANGELOG.md", "LICENSE", ".gitignore"):
@@ -26,6 +32,16 @@ class TestOpenCaseArtifacts(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertTrue(path.is_file(), f"Falta archivo: {path}")
                 self.assertGreater(path.stat().st_size, 0, f"Archivo vacío: {path}")
+
+    def test_reference_images_are_valid_jpegs(self):
+        self.assertTrue(IMAGES_DIR.is_dir(), "Falta la carpeta images/")
+        for img_name in EXPECTED_IMAGES:
+            path = IMAGES_DIR / img_name
+            with self.subTest(file=img_name):
+                self.assertTrue(path.is_file(), f"Falta imagen de referencia: {img_name}")
+                raw = path.read_bytes()
+                self.assertTrue(raw.startswith(b"\xff\xd8\xff"), f"Cabecera JPEG inválida en {img_name}")
+                self.assertTrue(raw.endswith(b"\xff\xd9"), f"Fin de archivo JPEG inválido en {img_name}")
 
     def test_binary_stl_files_are_valid(self):
         self.assertTrue(MODELOS_DIR.is_dir(), "Falta la carpeta modelos/")
